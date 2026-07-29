@@ -7,6 +7,15 @@
     <meta name="description" content="A multi-factor biometric authentication system that ensures only authorized drivers can operate vehicles, with continuous face verification throughout every journey." />
     <meta name="keywords" content="vehicle security, driver authentication, biometric, face recognition, fingerprint, fleet management" />
     <meta name="author" content="Team SecureDrive" />
+    <script>
+      (function() {
+        var redirect = sessionStorage.getItem('spa-redirect');
+        if (redirect && redirect !== '/' && location.pathname === '/secure-vehicle-auth/') {
+          sessionStorage.removeItem('spa-redirect');
+          history.replaceState(null, null, '/secure-vehicle-auth' + redirect);
+        }
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="SecureDrive — Secure Vehicle Authentication System" />
@@ -19,8 +28,6 @@
     <meta name="twitter:title" content="SecureDrive — Vehicle Authentication" />
     <meta name="twitter:description" content="Multi-factor biometric authentication with continuous driver verification." />
 
-    <!-- PWA -->
-    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#030712" />
 
     <!-- Preconnect for fonts -->
