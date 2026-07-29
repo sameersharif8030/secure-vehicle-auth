@@ -4,7 +4,7 @@ import DashboardPage from './pages/DashboardPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/secure-vehicle-auth">
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />

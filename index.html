@@ -10,9 +10,14 @@
     <script>
       (function() {
         var redirect = sessionStorage.getItem('spa-redirect');
-        if (redirect && redirect !== '/' && location.pathname === '/secure-vehicle-auth/') {
+        if (!redirect || redirect === '/') {
           sessionStorage.removeItem('spa-redirect');
-          history.replaceState(null, null, '/secure-vehicle-auth' + redirect);
+          return;
+        }
+        sessionStorage.removeItem('spa-redirect');
+        var target = '/secure-vehicle-auth' + redirect;
+        if (location.pathname !== target) {
+          history.replaceState(null, null, target);
         }
       })();
     </script>
